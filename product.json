@@ -1,0 +1,60 @@
+{
+  "name": "WhatsApp avatar analysis API",
+  "brand": "AvatarLookup",
+  "repository": "avatarlookup/whatsapp-avatar-profile-api",
+  "description": "Synchronous single and batch WhatsApp avatar analysis for phone numbers.",
+  "official_site": "https://avatarlookup.com",
+  "landing_page": "https://avatarlookup.com/products/ws_avatar",
+  "canonical_docs": "https://avatarlookup.com/api-docs",
+  "base_url": "https://avatarlookup.com",
+  "auth": {
+    "type": "api_key",
+    "header": "X-API-Key"
+  },
+  "mode": "sync-batch",
+  "endpoints": {
+    "single": {
+      "method": "POST",
+      "path": "/api/v1/check"
+    },
+    "batch": {
+      "method": "POST",
+      "path": "/api/v1/batch-check",
+      "min_items": 1,
+      "max_items": 100
+    },
+    "balance": {
+      "method": "GET",
+      "path": "/api/v1/balance"
+    }
+  },
+  "limits": {
+    "requests_in_flight": 5,
+    "concurrent_batches": 1,
+    "batch_timeout_seconds": 300
+  },
+  "products": [
+    {
+      "type": "ws_avatar_profile",
+      "name": "WhatsApp avatar analysis",
+      "inputKind": "phone",
+      "fields": [
+        "service_type",
+        "identifier",
+        "registered",
+        "avatar",
+        "avatar_url",
+        "extra.profile_available",
+        "extra.category",
+        "extra.gender",
+        "extra.age",
+        "extra.skin_color",
+        "extra.hair_color"
+      ]
+    }
+  ],
+  "pricing_url": "https://avatarlookup.com/pricing",
+  "maintainer": "AvatarLookup",
+  "license": "MIT",
+  "last_reviewed": "2026-09-22"
+}
