@@ -7,7 +7,7 @@ public class WhatsAppAvatarProfile {
     public static void main(String[] args) throws Exception {
         String apiKey = System.getenv("AVATARLOOKUP_API_KEY");
         if (apiKey == null) throw new IllegalStateException("Set AVATARLOOKUP_API_KEY");
-        String body = "{\"service_type\":\"ws_avatar_profile\",\"identifier\":\"+14155550100\"}";
+        String body = "{\"service_type\":\"ws_profile\",\"identifier\":\"+14155550100\"}";
         HttpRequest request = HttpRequest.newBuilder(URI.create("https://avatarlookup.com/api/v1/check"))
             .header("X-API-Key", apiKey)
             .header("Content-Type", "application/json")

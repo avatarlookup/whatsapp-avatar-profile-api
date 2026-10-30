@@ -13,7 +13,7 @@ func main() {
 	if key == "" {
 		panic("Set AVATARLOOKUP_API_KEY")
 	}
-	body := []byte("{\"service_type\":\"ws_avatar_profile\",\"identifier\":\"+14155550100\"}")
+	body := []byte("{\"service_type\":\"ws_profile\",\"identifier\":\"+14155550100\"}")
 	req, _ := http.NewRequest("POST", "https://avatarlookup.com/api/v1/check", bytes.NewReader(body))
 	req.Header.Set("X-API-Key", key)
 	req.Header.Set("Content-Type", "application/json")

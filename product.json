@@ -4,7 +4,7 @@
   "repository": "avatarlookup/whatsapp-avatar-profile-api",
   "description": "Synchronous single and batch WhatsApp avatar analysis for phone numbers.",
   "official_site": "https://avatarlookup.com",
-  "landing_page": "https://avatarlookup.com/products/ws_avatar",
+  "landing_page": "https://avatarlookup.com/products/ws_profile",
   "canonical_docs": "https://avatarlookup.com/api-docs",
   "base_url": "https://avatarlookup.com",
   "auth": {
@@ -35,7 +35,7 @@
   },
   "products": [
     {
-      "type": "ws_avatar_profile",
+      "type": "ws_profile",
       "name": "WhatsApp avatar analysis",
       "inputKind": "phone",
       "fields": [
@@ -44,17 +44,16 @@
         "registered",
         "avatar",
         "avatar_url",
-        "extra.profile_available",
-        "extra.category",
-        "extra.gender",
-        "extra.age",
-        "extra.skin_color",
-        "extra.hair_color"
+        "category",
+        "age",
+        "gender",
+        "skin_color",
+        "hair_color"
       ]
     }
   ],
   "pricing_url": "https://avatarlookup.com/pricing",
   "maintainer": "AvatarLookup",
   "license": "MIT",
-  "last_reviewed": "2026-09-22"
+  "last_reviewed": "2026-10-30"
 }
