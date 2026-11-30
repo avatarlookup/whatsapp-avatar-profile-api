@@ -2,16 +2,15 @@
   "name": "WhatsApp avatar analysis API",
   "brand": "AvatarLookup",
   "repository": "avatarlookup/whatsapp-avatar-profile-api",
-  "description": "Synchronous single and batch WhatsApp avatar analysis for phone numbers.",
+  "description": "Check whether a number has a WhatsApp avatar, get the image URL, and read the portrait attributes of that avatar.",
   "official_site": "https://avatarlookup.com",
-  "landing_page": "https://avatarlookup.com/products/ws_profile",
   "canonical_docs": "https://avatarlookup.com/api-docs",
-  "base_url": "https://avatarlookup.com",
+  "base_url": "https://api.avatarlookup.com",
   "auth": {
     "type": "api_key",
-    "header": "X-API-Key"
+    "header": "X-API-Key",
+    "env": "AVATARLOOKUP_API_KEY"
   },
-  "mode": "sync-batch",
   "endpoints": {
     "single": {
       "method": "POST",
@@ -19,28 +18,21 @@
     },
     "batch": {
       "method": "POST",
-      "path": "/api/v1/batch-check",
-      "min_items": 1,
-      "max_items": 100
+      "path": "/api/v1/batch-check"
     },
     "balance": {
       "method": "GET",
       "path": "/api/v1/balance"
     }
   },
-  "limits": {
-    "requests_in_flight": 5,
-    "concurrent_batches": 1,
-    "batch_timeout_seconds": 300
-  },
   "products": [
     {
-      "type": "ws_profile",
+      "code": "ws_profile",
       "name": "WhatsApp avatar analysis",
-      "inputKind": "phone",
+      "mode": "sync",
+      "input": "phone",
+      "landing_page": "https://avatarlookup.com/products/ws_profile",
       "fields": [
-        "service_type",
-        "identifier",
         "registered",
         "avatar",
         "avatar_url",
@@ -53,7 +45,6 @@
     }
   ],
   "pricing_url": "https://avatarlookup.com/pricing",
-  "maintainer": "AvatarLookup",
   "license": "MIT",
-  "last_reviewed": "2026-10-30"
+  "last_reviewed": "2026-11-30"
 }
