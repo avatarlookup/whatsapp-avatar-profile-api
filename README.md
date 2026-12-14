@@ -8,6 +8,10 @@ Check whether a number has a WhatsApp avatar, get the image URL, and read the po
 - **Get an API key:** https://avatarlookup.com/register?utm_source=github&utm_medium=referral&utm_campaign=avatarlookup_whatsapp-avatar-profile-api
 - **Pricing:** https://avatarlookup.com/pricing
 
+Use `ws_profile` for synchronous checks and `ws_profile_batch` for a phone file. Treat `exists: false` as unresolved.
+
+Portrait estimates describe the image. They cannot verify a person’s identity or age.
+
 ## Products in this repository
 
 | Product | Code | How it runs | Input | Product page |
@@ -24,7 +28,7 @@ Check whether a number has a WhatsApp avatar, get the image URL, and read the po
 curl -X POST "https://api.avatarlookup.com/api/v1/check" \
   -H "X-API-Key: sk_your_api_key" \
   -H "Content-Type: application/json" \
-  -d '{ "service_type": "ws_profile", "identifier": "+12025550101" }'
+  -d '{ "service_type": "ws_profile", "identifier": "+16175550158" }'
 ```
 
 **Registered**
@@ -35,10 +39,10 @@ curl -X POST "https://api.avatarlookup.com/api/v1/check" \
   "msg": "ok",
   "data": {
     "service_type": "ws_profile",
-    "identifier": "+12025550101",
+    "identifier": "+16175550158",
     "registered": true,
     "avatar": true,
-    "avatar_url": "https://pps.whatsapp.net/v/example.jpg",
+    "avatar_url": "https://cdn.example.com/avatar.jpg",
     "category": "individual portrait",
     "age": 39,
     "gender": "male",
@@ -56,7 +60,7 @@ curl -X POST "https://api.avatarlookup.com/api/v1/check" \
   "msg": "ok",
   "data": {
     "service_type": "ws_profile",
-    "identifier": "+12025550102",
+    "identifier": "+16175550104",
     "registered": false,
     "avatar": false,
     "avatar_url": "",
@@ -74,7 +78,7 @@ curl -X POST "https://api.avatarlookup.com/api/v1/check" \
 | `avatar` | boolean | Whether an avatar is set. |
 | `avatar_url` | string | URL of the avatar; empty string when no photo is set. |
 | `category` | string | What the picture is: individual portrait, group photo, game avatar, cartoon avatar, landscape, pet avatar or object. unknown when no portrait could be produced. |
-| `age` | integer | Estimated age as an integer, accurate to about 3 years and clamped to 0-80. Omitted when it could not be estimated (for example when no gender was determined). |
+| `age` | integer | Estimated age as an integer, in the range 0-80. Omitted when it could not be estimated (for example when no gender was determined). |
 | `gender` | string | male, female or unknown. |
 | `skin_color` | string | Descriptive skin tone, for example white, east_asian or hispanic. Treat it as an open set; unknown when not determined. |
 | `hair_color` | string | Descriptive hair colour, for example black, brown, blond or gray white. Treat it as an open set; unknown when not determined. |
@@ -87,7 +91,7 @@ Send 1–100 identifiers with one `service_type`. Results keep the input order a
 curl -X POST "https://api.avatarlookup.com/api/v1/batch-check" \
   -H "X-API-Key: sk_your_api_key" \
   -H "Content-Type: application/json" \
-  -d '{ "service_type": "ws_profile", "identifiers": ["+12025550101", "+12025550102", "12345"] }'
+  -d '{ "service_type": "ws_profile", "identifiers": ["+16175550158", "+16175550104", "12345"] }'
 ```
 
 ```json
@@ -101,11 +105,11 @@ curl -X POST "https://api.avatarlookup.com/api/v1/batch-check" \
     "failed": 1,
     "results": [
       {
-        "identifier": "+12025550101",
+        "identifier": "+16175550158",
         "exists": true,
         "registered": true,
         "avatar": true,
-        "avatar_url": "https://pps.whatsapp.net/v/example.jpg",
+        "avatar_url": "https://cdn.example.com/avatar.jpg",
         "category": "individual portrait",
         "age": 39,
         "gender": "male",
@@ -113,7 +117,7 @@ curl -X POST "https://api.avatarlookup.com/api/v1/batch-check" \
         "hair_color": "brown"
       },
       {
-        "identifier": "+12025550102",
+        "identifier": "+16175550104",
         "exists": true,
         "registered": false,
         "avatar": false,
@@ -140,7 +144,7 @@ curl -X POST "https://api.avatarlookup.com/api/v1/batch-check" \
 | `avatar` | boolean | Whether an avatar is set. |
 | `avatar_url` | string | URL of the avatar; empty string when no photo is set. |
 | `category` | string | What the picture is: individual portrait, group photo, game avatar, cartoon avatar, landscape, pet avatar or object. unknown when no portrait could be produced. |
-| `age` | integer | Estimated age as an integer, accurate to about 3 years and clamped to 0-80. Omitted when it could not be estimated (for example when no gender was determined). |
+| `age` | integer | Estimated age as an integer, in the range 0-80. Omitted when it could not be estimated (for example when no gender was determined). |
 | `gender` | string | male, female or unknown. |
 | `skin_color` | string | Descriptive skin tone, for example white, east_asian or hispanic. Treat it as an open set; unknown when not determined. |
 | `hair_color` | string | Descriptive hair colour, for example black, brown, blond or gray white. Treat it as an open set; unknown when not determined. |
@@ -208,4 +212,4 @@ Process only identifiers you are authorized to check and follow applicable priva
 
 ---
 
-*Last reviewed: 2026-11-30 · Maintained by AvatarLookup.*
+*Last reviewed: 2026-12-14 · Maintained by AvatarLookup.*
